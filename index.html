@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170b12">
+  <title>Un diciembre llamado Gema ♡</title>
+  <meta name="description" content="24 días, 24 sorpresas y una sola persona especial.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="hero">
+    <div class="eyebrow"><span class="eyebrow-line"></span> DICIEMBRE 2026 <span class="eyebrow-line"></span></div>
+    <h1>Un diciembre<br><em>llamado Gema</em> <span class="heart">♡</span></h1>
+    <p class="subtitle">24 días, 24 sorpresas y una sola persona especial ♡</p>
+    <div class="hero-rule"><span>✦</span></div>
+    <p class="intro">He preparado algo para ti. Cada día de diciembre tendrás una nueva puerta que abrir.</p>
+    <div class="progress-wrap">
+      <div class="progress-meta"><span id="progress-label">0 de 24 sorpresas desbloqueadas</span><span id="progress-percent">0%</span></div>
+      <div class="progress-track"><div id="progress-bar"></div></div>
+    </div>
+  </header>
+
+  <div id="editor-entry" class="editor-entry" hidden><button class="secondary-btn" id="show-editor">Editar calendario</button></div>
+  <section id="editor-panel" class="editor-panel" hidden>
+    <div class="editor-card">
+      <button class="modal-close editor-close" id="hide-editor" aria-label="Cerrar">×</button>
+      <span class="section-kicker">ZONA PRIVADA</span>
+      <h2>Editar calendario</h2>
+      <div id="editor-auth" hidden></div>
+      <div id="editor-workspace">
+        <p id="editor-user" class="small-muted">Editor sin cuenta: los cambios se sincronizan públicamente.</p>
+        <label class="editor-label" for="edit-door">Puerta que quieres editar</label>
+        <select class="field" id="edit-door"></select>
+        <label class="editor-label" for="edit-title">Título</label>
+        <input class="field" id="edit-title" maxlength="90" placeholder="Título de la puerta">
+        <label class="editor-label" for="edit-text">Texto personalizado</label>
+        <textarea class="field" id="edit-text" rows="5" placeholder="Escribe aquí tus palabras..."></textarea>
+        <label class="editor-label">Fotos de esta puerta</label>
+        <input class="field" id="edit-photos" type="file" accept="image/*" multiple>
+        <div id="edit-photo-list" class="editor-photo-list"></div>
+        <button class="action-btn" id="save-door">Guardar cambios</button>
+        <p class="small-muted">Los cambios guardados aparecerán también en el calendario público.</p>
+      </div>
+      <p id="editor-message" class="editor-message" role="status"></p>
+    </div>
+  </section>
+  <main>
+    <section class="calendar-section">
+      <div class="section-heading">
+        <span class="section-kicker">TU CALENDARIO</span>
+        <h2>Un detalle para cada día</h2>
+        <p>Vuelve cada día para descubrir la siguiente sorpresa.</p>
+      </div>
+      <div class="calendar" id="calendar" aria-label="Calendario de Adviento"></div>
+      <p class="calendar-note"><span class="tiny-star">✦</span> Una puerta nueva cada día, desde el 1 hasta el 24 de diciembre.</p>
+    </section>
+
+    <section class="closing-note">
+      <span class="closing-ornament">✧</span>
+      <p>Lo bonito no es abrir las 24 puertas,<br>es todo lo que todavía nos queda por vivir.</p>
+      <span class="closing-sign">Izan ♡</span>
+    </section>
+  </main>
+
+  <footer>HECHO CON CARIÑO · DICIEMBRE 2026</footer>
+
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <article class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Cerrar">×</button>
+      <div class="modal-topline"><span id="modal-day">DÍA 01</span><span class="modal-spark">✦</span></div>
+      <h2 id="modal-title"></h2>
+      <div class="modal-content" id="modal-content"></div>
+      <div class="modal-footer">UN DICIEMBRE LLAMADO GEMA <span>♡</span></div>
+    </article>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
