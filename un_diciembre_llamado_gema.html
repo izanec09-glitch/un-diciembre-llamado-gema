@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un diciembre llamado Gema </title>
+<style>
+:root{--wine:#4b1027;--wine2:#741b38;--red:#a52c46;--pink:#f2c5d0;--gold:#e8c47b;--cream:#fff4e8}
+*{box-sizing:border-box}body{margin:0;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 20% 10%,#8d2945 0,transparent 32%),radial-gradient(circle at 80% 80%,#6a1935 0,transparent 35%),linear-gradient(145deg,#260817,#4b1027 55%,#220713);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:45px 45px;animation:snow 18s linear infinite}
+@keyframes snow{to{background-position:0 450px}}
+header{text-align:center;padding:46px 18px 22px;position:relative} .eyebrow{letter-spacing:.28em;color:var(--gold);font:11px Arial,sans-serif;text-transform:uppercase}
+h1{font-size:clamp(34px,7vw,68px);font-weight:normal;font-style:italic;margin:15px 0 8px;color:#ffe8cf;text-shadow:0 3px 20px #16030b}
+.subtitle{color:var(--pink);font-size:clamp(15px,2.5vw,20px);margin:0}.heart{color:#f3a5b9}
+main{max-width:1000px;margin:auto;padding:12px 20px 60px}.intro{text-align:center;color:#f4dce0;font:14px/1.6 Arial,sans-serif;margin:12px auto 28px;max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.door{min-height:116px;border:1px solid #d5ad68;border-radius:13px;background:linear-gradient(145deg,#9b2947,#5a122e);box-shadow:inset 0 0 0 4px #ffffff0b,0 8px 18px #16030b70;color:#ffe9ce;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.22s}
+.door:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 12px 25px #16030b99}.door:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.6)}
+.door .number{font-size:30px;color:var(--gold)}.door .label{font:10px Arial,sans-serif;letter-spacing:.15em;margin-top:6px;text-transform:uppercase}
+.door.opened{background:linear-gradient(145deg,#71304b,#41152d);border-color:#f0d7a1}.door.opened:after{content:"";position:absolute;right:10px;top:7px;color:#f1b3c2;font-size:13px}
+.status{text-align:center;color:#e9c9d1;font:12px Arial,sans-serif;margin:22px 0 0}
+footer{text-align:center;padding:10px 20px 34px;color:#d9b7c1;font:11px Arial,sans-serif}
+.admin-link{display:block;margin:20px auto 0;background:none;border:1px solid #cda85f;color:#f1d89e;padding:9px 16px;border-radius:30px;cursor:pointer;font:12px Arial,sans-serif}
+.overlay{display:none;position:fixed;inset:0;background:#16040edb;z-index:5;align-items:center;justify-content:center;padding:18px}.overlay.show{display:flex}
+.modal{background:linear-gradient(145deg,#fff3e7,#f6dce0);color:#4b1027;border:2px solid #d7b36e;border-radius:20px;max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:26px;box-shadow:0 20px 80px #0009;position:relative}
+.modal h2{font-size:30px;font-weight:normal;font-style:italic;text-align:center;margin:2px 35px 18px}.modal p{white-space:pre-wrap;line-height:1.65;font-size:16px}.modal img{max-width:100%;max-height:360px;display:block;margin:15px auto;border-radius:12px;object-fit:contain}.close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:27px;color:#6b203b;cursor:pointer}
+.field{display:block;margin:13px 0;font:13px Arial,sans-serif}.field input,.field textarea,.field select{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #cda9ad;border-radius:8px;font:14px Arial,sans-serif;background:#fffaf6;color:#35101f}.field textarea{min-height:100px;resize:vertical}
+.action{background:#761c3b;color:#fff0df;border:0;border-radius:25px;padding:11px 18px;cursor:pointer;margin:5px 5px 0 0;font:13px Arial,sans-serif}.action.secondary{background:#d9bd9a;color:#421326}.hint{font:12px/1.5 Arial,sans-serif;color:#70465a}.admin-head{font-size:24px!important}.day-list{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.day-list button{border:1px solid #b98d91;background:#fff8f1;color:#55152d;border-radius:7px;padding:8px;cursor:pointer}.day-list button.selected{background:#761c3b;color:white}
+@media(max-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.door{min-height:96px}.door .number{font-size:26px}header{padding-top:35px}.modal{padding:22px 18px}.day-list{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Diciembre · 2026</div><h1>Un diciembre llamado Gema</h1><p class="subtitle">24 días, 24 sorpresas y una persona muy especial <span class="heart"></span></p></header>
+<main><section class="grid" id="grid" aria-label="Calendario de Adviento"></section><p class="status" id="status"></p><button class="admin-link" id="adminOpen">Panel privado · Administración</button></main>
+<footer>Hecho con cariño, especialmente para Gema </footer>
+<div class="overlay" id="overlay"><div class="modal" id="modal"><button class="close" id="close" aria-label="Cerrar">×</button><div id="modalBody"></div></div></div>
+<script>
+const YEAR=2026, STORE='gema_advent_v1', PASS='gema_advent_password_v1';
+let data=JSON.parse(localStorage.getItem(STORE)||'{}'), selected=1, admin=false;
+const $=id=>document.getElementById(id);
+function today(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function unlocked(day){const now=today(), target=new Date(YEAR,11,day);return now>=target}
+function save(){localStorage.setItem(STORE,JSON.stringify(data))}
+function render(){
+ const grid=$('grid');grid.innerHTML='';
+ for(let i=1;i<=24;i++){
+  const item=data[i]||{}, ok=unlocked(i), opened=!!item.opened;
+  const b=document.createElement('button');b.className='door'+(opened?' opened':'');b.disabled=!ok;
+  b.innerHTML=`<span class="number">${String(i).padStart(2,'0')}</span><span class="label">${opened?'Descubierto':ok?'Abrir sorpresa':'Próximamente'}</span>`;
+  b.addEventListener('click',()=>openDay(i));grid.appendChild(b);
+ }
+ const n=Math.min(24,Math.max(0,Math.floor((today()-new Date(YEAR,11,1))/86400000)+1));
+ $('status').textContent=n===0?'La primera sorpresa se desbloquea el 1 de diciembre.':`Día ${n} de 24 · Las sorpresas anteriores siguen disponibles.`;
+}
+function show(body){$('modalBody').innerHTML=body;$('overlay').classList.add('show')}
+function close(){ $('overlay').classList.remove('show'); }
+$('close').onclick=close;$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))close()});
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openDay(i){
+ if(!unlocked(i))return;
+ let item=data[i]||{};item.opened=true;data[i]=item;save();render();
+ let body=`<h2>${esc(item.title||`Una sorpresa para Gema · Día ${i}`)}</h2>`;
+ if(item.photo)body+=`<img src="${item.photo}" alt="Recuerdo del día ${i}">`;
+ if(item.message)body+=`<p>${esc(item.message)}</p>`;
+ if(item.link)body+=`<p style="text-align:center"><a href="${esc(item.link)}" target="_blank" rel="noopener" style="color:#8b2448">Abrir tu detalle especial </a></p>`;
+ if(!item.title&&!item.photo&&!item.message&&!item.link)body+='<p style="text-align:center">Esta sorpresa todavía está esperando a que la prepares. </p>';
+ body+='<p style="text-align:center;color:#9a5267">Con cariño </p>';show(body);
+}
+$('adminOpen').onclick=()=>{
+ const has=!!localStorage.getItem(PASS);
+ show(`<h2 class="admin-head">Panel de administración</h2><p class="hint">${has?'Introduce tu contraseña para editar el calendario.':'Crea una contraseña para este panel. Recuerda que esta primera versión guarda los datos solo en este navegador.'}</p><label class="field">Contraseña<input id="pw" type="password" autocomplete="current-password"></label><button class="action" id="login">${has?'Entrar':'Crear contraseña'}</button><p class="hint">Aviso: esta versión inicial es una demostración local. La contraseña no ofrece seguridad real para publicar la web en Internet.</p>`);
+ $('login').onclick=()=>{
+  const v=$('pw').value;if(!v)return alert('Escribe una contraseña.');
+  if(!has){localStorage.setItem(PASS,v);admin=true;adminPanel(1)}
+  else if(v===localStorage.getItem(PASS)){admin=true;adminPanel(1)}else alert('Contraseña incorrecta.');
+ };
+};
+function adminPanel(day){
+ selected=day;let item=data[day]||{};
+ let buttons=Array.from({length:24},(_,j)=>`<button class="${j+1===day?'selected':''}" data-day="${j+1}">${j+1}</button>`).join('');
+ show(`<h2 class="admin-head">Tu calendario · Editar</h2><p class="hint">Elige un día y personaliza su sorpresa. Los cambios se guardan en este navegador.</p><div class="day-list">${buttons}</div><label class="field">Título<input id="title" maxlength="90" value="${esc(item.title||'')}"></label><label class="field">Carta o mensaje<textarea id="message" placeholder="Escribe aquí tu dedicatoria...">${esc(item.message||'')}</textarea></label><label class="field">Fotografía<input id="photo" type="file" accept="image/*"></label>${item.photo?'<p class="hint">Este día ya tiene una fotografía. Si eliges otra, la sustituirá.</p>':''}<label class="field">Enlace opcional (vídeo, canción, detalle...)<input id="link" type="url" placeholder="https://..." value="${esc(item.link||'')}"></label><button class="action" id="saveDay">Guardar día ${day}</button><button class="action secondary" id="preview">Vista previa</button><button class="action secondary" id="logout">Cerrar sesión</button><p class="hint">Consejo: usa imágenes optimizadas para que el almacenamiento del navegador no se llene.</p>`);
+ document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>adminPanel(Number(b.dataset.day)));
+ $('saveDay').onclick=()=>{
+  const f=$('photo').files[0], base={...(data[day]||{}),title:$('title').value,message:$('message').value,link:$('link').value};
+  const done=photo=>{if(photo!==undefined)base.photo=photo;data[day]=base;try{save();alert('Día guardado.');adminPanel(day)}catch(e){alert('No se pudo guardar. Prueba con una imagen más pequeña.')}};
+  if(f){const r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(f)}else done(undefined);
+ };
+ $('preview').onclick=()=>{const title=$('title').value||`Una sorpresa para Gema · Día ${day}`,msg=$('message').value,link=$('link').value;let photo=(data[day]||{}).photo;const f=$('photo').files[0];const renderPreview=src=>{let h=`<h2>${esc(title)}</h2>`+(src?`<img src="${src}">`:'')+(msg?`<p>${esc(msg)}</p>`:'')+(link?`<p><a href="${esc(link)}" target="_blank">Abrir detalle</a></p>`:'');show(h)};if(f){const r=new FileReader();r.onload=()=>renderPreview(r.result);r.readAsDataURL(f)}else renderPreview(photo)};
+ $('logout').onclick=()=>{admin=false;close()};
+}
+render();
+</script>
+</body></html>
