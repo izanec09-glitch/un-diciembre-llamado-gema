@@ -1,1 +1,0 @@
-# un-diciembre-llamado-gema
